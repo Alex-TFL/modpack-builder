@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><title>Modpack Builder</title><link rel="stylesheet" href="/style.css">
+<small id="rate"></small><div id="head" hidden><button id="t0">← All packs</button><div class="bar"><button id="picon" class="pic" title="Change icon" aria-label="Change icon"></button><input type="file" id="iconfile" accept="image/png,image/jpeg,image/webp" hidden><div><h2 id="current"></h2><small id="sub"></small></div>
+<span class="pair"><button id="ren" title="Rename/Edit Description" aria-label="Rename/Edit Description"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4v16h16v-7M17 3l4 4-9 9H8v-4z"/></svg></button><button id="notebtn" title="Notes" aria-label="Notes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h13v18H6zM6 3v18M3 7h5M3 12h5M3 17h5M10 8h6"/></svg></button></span><button id="exp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 14v7h16v-7"/></svg> Export</button></div>
+<div><small id="pdesc"></small></div>
+<button id="t2">Installed</button><button id="t1">Browse/Add Mods</button><button id="t3">Configs</button><button id="t4">History</button></div>
+<pre id="status" role="status"></pre>
+<section id="home"><div class="bar"><button id="open" class="go">+Create pack</button><button id="imp">Import</button><input type="file" id="impfile" accept=".zip,.mrpack" hidden><input id="pq" placeholder="Search packs"><span class="pair"><button id="vlist" title="List view" aria-label="List view">☰</button><button id="vgrid" title="Grid view" aria-label="Grid view">▦</button></span></div>
+<div id="cards"></div>
+</section>
+<div id="work" hidden><main id="hist" hidden><section id="entries"></section>
+<div id="histright"></div>
+</main>
+<div id="srcbar" class="bar"></div>
+<div id="types" class="bar"></div>
+<main id="cfbar"><section><p><a id="cfopen" target="_blank" rel="noreferrer">Open CurseForge</a></p><div class="cfrow"><input id="cfq" placeholder="Search CurseForge by name, then press Enter"><button id="cfgo">Search</button></div>
+<div id="cfhits"></div>
+<p>Or paste links:</p><div class="cfrow"><textarea id="cftext" rows="2" placeholder="CurseForge links, one per line"></textarea><div class="cfside"><button id="cf">Add from CurseForge</button><small>Extension pairing code:<br><code id="code"></code></small></div>
+</div>
+</section>
+<div id="cfright"></div>
+</main>
+<div id="cfg"><input id="cfgpath" placeholder="Path to the Prism instance's minecraft folder" size="50"><button id="cfgimport">Import configs</button>
+<main><section><input id="cfgq" placeholder="Search configs"><div id="files"></div>
+</section>
+<div id="cfgright"><section><b id="cfgname">Choose a file.</b><textarea id="text" spellcheck="false"></textarea><br><button id="cfgsave">Save and include</button><button id="cfgrestore">Restore imported version</button><button id="cfgremove">Leave out of exports</button></section>
+</div>
+</main>
+</div>
+<main id="mods"><section><div class="row"><input id="q" placeholder="Search"><button id="mcbtn">Select Minecraft version ▾</button><span id="bulk"><button id="bup">Update<span class="long"> selected</span></button><button id="brm" class="danger">Remove<span class="long"> selected</span></button></span></div>
+<div id="tools"><div class="bar"><div id="filters"></div>
+</div>
+<div class="bar"><label><input type="checkbox" id="all"> Select all</label>
+<b id="num"></b><button id="bclr" class="mini">Clear selection</button></div>
+<div id="dupes"></div>
+</div>
+<div id="list"></div>
+<button id="more">Load more</button></section>
+<div id="right"><div id="notes" hidden><div class="bar"><b>Pack notes</b><button id="grow">Expand</button><small id="saved"></small></div>
+<textarea id="ntext"></textarea></div>
+<section id="detail"></section>
+</div>
+</main>
+</div>
+<div id="mcmenu" hidden><button id="mconly"></button><div id="mclist"></div>
+</div>
+<div id="menu" hidden><button id="mren">Rename</button><button id="mdesc">Edit description</button></div>
+<dialog id="edlg"><b>Edit description</b><textarea id="etext"></textarea><button id="esave" class="go">Save</button><button id="ecancel" class="danger">Cancel</button></dialog>
+<dialog id="ndlg"><b id="ntitle"></b><textarea id="htext"></textarea><button id="nclose">Close</button></dialog>
+<dialog id="deldlg"><p id="deltext"></p><button id="delno" autofocus>Cancel</button><button id="delyes" class="danger">Delete</button></dialog>
+<dialog id="xdlg"><label>Export format<select id="fmt"><option value="curseforge">CurseForge zip: best for CurseForge packs</option><option value="modrinth">Modrinth .mrpack: best for Modrinth packs</option><option value="prism">Prism instance zip: includes pack icon, larger</option><option value="server">Server zip: for hosting</option></select>
+</label>
+<button id="xgo">Export</button><button id="xcancel">Cancel</button></dialog>
+<dialog id="dlg"><label>Pack name<input id="name"></label>
+<label>Description (optional)<textarea id="desc" rows="4"></textarea></label>
+<label>Minecraft version<select id="mc"></select>
+</label>
+<small id="java"></small>
+<label>Mod loader<select id="loader"><option value="neoforge">NeoForge</option><option value="fabric">Fabric</option><option value="forge">Forge</option></select>
+</label>
+<label>Loader version<select id="ver"><option value="">Latest</option></select>
+</label>
+<pre id="err"></pre><button id="create" class="go">Create</button><button id="cancel" class="danger">Cancel</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+<script src="/app.js"></script>
